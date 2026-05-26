@@ -1,0 +1,64 @@
+{
+  "topic": "Docker and Kubernetes",
+  "kicker": "Static learning platform",
+  "tagline": "A practical, source-attributed path for learning how containers are built, shipped, and operated on Kubernetes.",
+  "navigation": [
+    { "label": "Dashboard", "route": "dashboard", "icon": "home" },
+    { "label": "Path", "route": "path", "icon": "map" },
+    { "label": "Lessons", "route": "lessons", "icon": "book" },
+    { "label": "Quizzes", "route": "quizzes", "icon": "quiz" },
+    { "label": "References", "route": "references", "icon": "refs" },
+    { "label": "Revision", "route": "revision", "icon": "refresh" }
+  ],
+  "levels": [
+    { "level": 1, "title": "Beginner", "minXp": 0 },
+    { "level": 2, "title": "Explorer", "minXp": 280 },
+    { "level": 3, "title": "Practitioner", "minXp": 650 },
+    { "level": 4, "title": "Specialist", "minXp": 1050 },
+    { "level": 5, "title": "Master", "minXp": 1550 }
+  ],
+  "badges": [
+    {
+      "id": "first-container",
+      "name": "First Container",
+      "mark": "C1",
+      "description": "Complete any lesson."
+    },
+    {
+      "id": "image-builder",
+      "name": "Image Builder",
+      "mark": "IMG",
+      "description": "Complete the Docker foundation modules."
+    },
+    {
+      "id": "quiz-spark",
+      "name": "Quiz Spark",
+      "mark": "QZ",
+      "description": "Complete your first quiz."
+    },
+    {
+      "id": "perfect-rollout",
+      "name": "Perfect Rollout",
+      "mark": "100",
+      "description": "Score 100 percent on a quiz."
+    },
+    {
+      "id": "cluster-navigator",
+      "name": "Cluster Navigator",
+      "mark": "K8S",
+      "description": "Complete every Kubernetes lesson."
+    },
+    {
+      "id": "cloud-native-finisher",
+      "name": "Cloud Native Finisher",
+      "mark": "FIN",
+      "description": "Complete all lessons and quizzes."
+    }
+  ],
+  "xp": {
+    "lessonComplete": 60,
+    "quizBase": 35,
+    "quizScoreMultiplier": 0.85,
+    "revisionCard": 10
+  }
+}

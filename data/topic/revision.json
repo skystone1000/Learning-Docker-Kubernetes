@@ -1,0 +1,151 @@
+{
+  "summary": "A compact review of the highest-leverage ideas across the Docker and Kubernetes path.",
+  "cheatSheet": [
+    {
+      "title": "Docker Core",
+      "points": [
+        "Image equals packaged template; container equals running instance.",
+        "Use Dockerfiles to make build steps explicit and repeatable.",
+        "Put stable dependency layers before frequently changing source layers.",
+        "Publish ports only when clients outside the container network need access."
+      ]
+    },
+    {
+      "title": "Docker Operations",
+      "points": [
+        "Use named volumes for data that should survive container replacement.",
+        "Use user-defined networks for name-based container communication.",
+        "Keep secrets out of images and source control.",
+        "Use Compose to declare local multi-service development stacks."
+      ]
+    },
+    {
+      "title": "Kubernetes Core",
+      "points": [
+        "Kubernetes reconciles desired state through API objects and controllers.",
+        "Pods are the smallest deployable compute units.",
+        "Deployments manage ReplicaSets, and ReplicaSets maintain Pods.",
+        "Labels and selectors connect Deployments, Pods, and Services."
+      ]
+    },
+    {
+      "title": "Kubernetes Production",
+      "points": [
+        "Services provide stable access to replaceable Pods.",
+        "Ingress expresses HTTP routing rules for an ingress controller.",
+        "ConfigMaps are for non-secret config; Secrets still need careful protection.",
+        "Readiness controls traffic, liveness controls restarts, and resource requests guide scheduling."
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "flash-image-container",
+      "monthId": "month-1",
+      "difficulty": "Beginner",
+      "prompt": "Image or container: which one is immutable and which one runs?",
+      "answer": "The image is the immutable template. The container is the running instance created from that image.",
+      "lessonId": "container-foundations",
+      "tags": ["docker", "image", "container"]
+    },
+    {
+      "id": "flash-port-publishing",
+      "monthId": "month-1",
+      "difficulty": "Beginner",
+      "prompt": "What does -p 8080:80 mean in docker run?",
+      "answer": "It publishes container port 80 through host port 8080.",
+      "lessonId": "container-foundations",
+      "tags": ["docker", "networking", "ports"]
+    },
+    {
+      "id": "flash-cache-order",
+      "monthId": "month-1",
+      "difficulty": "Beginner",
+      "prompt": "Why copy package manifests before app source in a Dockerfile?",
+      "answer": "It lets the dependency install layer stay cached when only source files change.",
+      "lessonId": "images-and-dockerfiles",
+      "tags": ["dockerfile", "cache"]
+    },
+    {
+      "id": "flash-tag-digest",
+      "monthId": "month-1",
+      "difficulty": "Intermediate",
+      "prompt": "What is the practical difference between a tag and a digest?",
+      "answer": "A tag is a movable label. A digest identifies exact image content.",
+      "lessonId": "images-and-dockerfiles",
+      "tags": ["image", "registry"]
+    },
+    {
+      "id": "flash-volume",
+      "monthId": "month-2",
+      "difficulty": "Intermediate",
+      "prompt": "When should you use a named Docker volume?",
+      "answer": "Use one when data should survive container replacement, such as database files.",
+      "lessonId": "docker-runtime-primitives",
+      "tags": ["docker", "storage"]
+    },
+    {
+      "id": "flash-compose",
+      "monthId": "month-2",
+      "difficulty": "Intermediate",
+      "prompt": "What is the difference between Dockerfile and Compose?",
+      "answer": "A Dockerfile builds an image. Compose describes how services run together.",
+      "lessonId": "compose-application-stacks",
+      "tags": ["compose", "dockerfile"]
+    },
+    {
+      "id": "flash-desired-state",
+      "monthId": "month-3",
+      "difficulty": "Intermediate",
+      "prompt": "What does desired state mean in Kubernetes?",
+      "answer": "You declare the intended object state, and controllers reconcile the cluster toward that state.",
+      "lessonId": "kubernetes-architecture-pods",
+      "tags": ["kubernetes", "controllers"]
+    },
+    {
+      "id": "flash-pod",
+      "monthId": "month-3",
+      "difficulty": "Intermediate",
+      "prompt": "Why is a Pod not the same as a single container?",
+      "answer": "A Pod can hold one or more containers that share network and storage context.",
+      "lessonId": "kubernetes-architecture-pods",
+      "tags": ["pod", "containers"]
+    },
+    {
+      "id": "flash-deployment-chain",
+      "monthId": "month-3",
+      "difficulty": "Intermediate",
+      "prompt": "What chain connects Deployments to running Pods?",
+      "answer": "Deployment to ReplicaSet to Pods.",
+      "lessonId": "deployments-and-rollouts",
+      "tags": ["deployment", "replicaset"]
+    },
+    {
+      "id": "flash-service",
+      "monthId": "month-4",
+      "difficulty": "Advanced",
+      "prompt": "Why do Services matter if Pods already have IP addresses?",
+      "answer": "Pod IPs are replaceable. A Service gives clients a stable endpoint for matching Pods.",
+      "lessonId": "services-ingress-configuration",
+      "tags": ["service", "networking"]
+    },
+    {
+      "id": "flash-config-secret",
+      "monthId": "month-4",
+      "difficulty": "Advanced",
+      "prompt": "ConfigMap or Secret: where should a log level go, and where should an API token go?",
+      "answer": "A log level belongs in a ConfigMap. An API token belongs in a Secret with least-privilege access.",
+      "lessonId": "services-ingress-configuration",
+      "tags": ["configmap", "secret"]
+    },
+    {
+      "id": "flash-probes",
+      "monthId": "month-4",
+      "difficulty": "Advanced",
+      "prompt": "What is the difference between readiness and liveness?",
+      "answer": "Readiness says whether a container should receive traffic. Liveness says whether it should be restarted.",
+      "lessonId": "state-security-operations",
+      "tags": ["probes", "operations"]
+    }
+  ]
+}

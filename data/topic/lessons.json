@@ -1,0 +1,426 @@
+[
+  {
+    "id": "container-foundations",
+    "title": "Container Foundations",
+    "monthId": "month-1",
+    "month": "Month 1",
+    "difficulty": "Beginner",
+    "readingTime": "9 min",
+    "summary": "Understand what containers are, why images matter, and how Docker gives teams a repeatable local workflow.",
+    "objectives": [
+      "Explain the difference between an image and a container.",
+      "Describe why containers are portable without treating them like full virtual machines.",
+      "Run, inspect, stop, and remove a simple container."
+    ],
+    "sections": [
+      {
+        "heading": "The container mental model",
+        "body": [
+          "A container is a runnable process with an isolated view of files, network interfaces, environment variables, and resource controls. It packages application dependencies close to the app while still sharing the host operating system kernel.",
+          "Docker makes that workflow practical by standardizing how you build images, create containers from images, publish ports, pass environment variables, attach storage, and inspect runtime state."
+        ],
+        "visual": {
+          "type": "Concept map",
+          "title": "Image to container",
+          "nodes": ["Image", "Container", "Process"],
+          "description": "The image is the packaged template. A container is a running instance of that image. The process inside the container is the workload."
+        }
+      },
+      {
+        "heading": "Why teams use containers",
+        "body": [
+          "Containers make the runtime more explicit. Instead of relying on a developer machine that happens to have the right language version and libraries, the image describes the filesystem and startup command.",
+          "The practical payoff is consistency across laptops, CI jobs, staging, and production. There can still be environment differences, but they become configuration choices rather than hidden machine state."
+        ],
+        "visual": {
+          "type": "Flow",
+          "title": "Repeatable environment",
+          "nodes": ["Build", "Ship", "Run"],
+          "description": "A Docker workflow turns source code and dependency instructions into an image that can run anywhere a compatible container runtime is available."
+        }
+      }
+    ],
+    "exampleIds": ["run-nginx"],
+    "keyPoints": [
+      "An image is immutable input; a container is the runtime instance.",
+      "Containers share the host kernel but isolate the application process.",
+      "Port publishing connects a host port to a container port.",
+      "Disposable containers are normal; durable state should live in volumes or external services."
+    ],
+    "quizId": "quiz-container-foundations",
+    "references": ["container", "image", "registry", "port-publishing"],
+    "sources": ["docker-get-started", "docker-containers", "docker-images"],
+    "revisionSummary": "Think of Docker as a packaging and runtime workflow: build an image, run a container, inspect behavior, and keep durable state outside the disposable container."
+  },
+  {
+    "id": "images-and-dockerfiles",
+    "title": "Images and Dockerfiles",
+    "monthId": "month-1",
+    "month": "Month 1",
+    "difficulty": "Beginner",
+    "readingTime": "11 min",
+    "summary": "Learn how Dockerfiles describe image layers, runtime defaults, build cache behavior, and reproducible application packaging.",
+    "objectives": [
+      "Identify common Dockerfile instructions.",
+      "Explain how image layers and build cache affect rebuild speed.",
+      "Create a small Dockerfile with a clear runtime command."
+    ],
+    "sections": [
+      {
+        "heading": "Dockerfiles as build recipes",
+        "body": [
+          "A Dockerfile is a text recipe for building an image. Each instruction expresses a change: choose a base image, set a working directory, copy files, run dependency installation, expose a port, or define the default command.",
+          "The order of instructions matters. Stable dependency steps should happen before frequently changing source files so rebuilds can reuse cached layers."
+        ],
+        "visual": {
+          "type": "Layer stack",
+          "title": "Cache-friendly order",
+          "nodes": ["Base image", "Dependencies", "App code"],
+          "description": "Putting dependency metadata before source code gives the builder a chance to reuse expensive install layers."
+        }
+      },
+      {
+        "heading": "Image tags and registries",
+        "body": [
+          "Images are usually pushed to registries and referenced by repository names plus tags. Tags are convenient labels, but production systems often pin immutable digests for stronger repeatability.",
+          "A clean image should contain only what the runtime needs. Smaller images usually transfer faster, expose less unused software, and make it easier to understand what is actually deployed."
+        ],
+        "visual": {
+          "type": "Dependency chain",
+          "title": "Source to registry",
+          "nodes": ["Dockerfile", "Image tag", "Registry"],
+          "description": "The registry stores built images so other machines or clusters can pull the same artifact."
+        }
+      }
+    ],
+    "exampleIds": ["dockerfile-node"],
+    "keyPoints": [
+      "Dockerfile instructions create image layers.",
+      "Layer order affects cache reuse and rebuild speed.",
+      "Tags are human-friendly references; digests identify exact image content.",
+      "The final image should avoid unnecessary build tools and secrets."
+    ],
+    "quizId": "quiz-images-and-dockerfiles",
+    "references": ["dockerfile", "image-layer", "tag", "digest"],
+    "sources": ["docker-images", "docker-dockerfile"],
+    "revisionSummary": "A Dockerfile turns source and dependencies into a portable image. Put stable layers first, keep runtime images small, and treat tags as labels rather than exact identity."
+  },
+  {
+    "id": "docker-runtime-primitives",
+    "title": "Docker Runtime Primitives",
+    "monthId": "month-2",
+    "month": "Month 2",
+    "difficulty": "Intermediate",
+    "readingTime": "12 min",
+    "summary": "Use Docker networks, volumes, environment variables, logs, and health checks to run containers as small systems.",
+    "objectives": [
+      "Choose when to use named volumes.",
+      "Describe container-to-container communication on Docker networks.",
+      "Separate runtime configuration from image content."
+    ],
+    "sections": [
+      {
+        "heading": "Networking and service names",
+        "body": [
+          "A Docker network creates a communication boundary for containers. On user-defined bridge networks, containers can discover each other by container or service name instead of hard-coded IP addresses.",
+          "Port publishing is only needed when something outside the Docker network needs to reach a container. Containers on the same network can usually talk directly to each other through exposed application ports."
+        ],
+        "visual": {
+          "type": "Network",
+          "title": "Private app network",
+          "nodes": ["web", "app-net", "db"],
+          "description": "The web container can reach the database by name on a shared Docker network while the database stays unpublished to the host."
+        }
+      },
+      {
+        "heading": "Volumes and configuration",
+        "body": [
+          "A container writable layer is disposable. Named volumes are managed by Docker and are the normal fit for data that must survive container replacement, such as database files.",
+          "Runtime values should be passed as environment variables, files, or orchestration configuration. Baking secrets or environment-specific values into an image makes that image harder and riskier to reuse."
+        ],
+        "visual": {
+          "type": "State boundary",
+          "title": "Disposable compute, durable data",
+          "nodes": ["Container", "Volume", "Data"],
+          "description": "Containers can be replaced freely when the data lives outside the container writable layer."
+        }
+      }
+    ],
+    "exampleIds": ["volume-network"],
+    "keyPoints": [
+      "User-defined Docker networks support name-based container discovery.",
+      "Published ports expose containers to the host or outside clients.",
+      "Named volumes are the common Docker-managed persistence mechanism.",
+      "Environment variables are runtime configuration, not a substitute for secret management."
+    ],
+    "quizId": "quiz-docker-runtime-primitives",
+    "references": ["docker-network", "volume", "environment-variable", "health-check"],
+    "sources": ["docker-networking", "docker-volumes", "docker-containers"],
+    "revisionSummary": "Run containers like replaceable processes: connect them with networks, persist data in volumes, pass environment configuration at runtime, and inspect logs and health."
+  },
+  {
+    "id": "compose-application-stacks",
+    "title": "Compose Application Stacks",
+    "monthId": "month-2",
+    "month": "Month 2",
+    "difficulty": "Intermediate",
+    "readingTime": "10 min",
+    "summary": "Model multi-container development environments with Compose services, networks, volumes, dependencies, and commands.",
+    "objectives": [
+      "Read a compose.yaml file as a desired local app stack.",
+      "Explain the difference between a Dockerfile and a Compose file.",
+      "Start, update, and tear down a multi-service environment."
+    ],
+    "sections": [
+      {
+        "heading": "Compose is declarative local orchestration",
+        "body": [
+          "A Compose file describes the services that make up an application stack. It can build images, pull images, create networks, attach volumes, set environment variables, and publish ports.",
+          "A Dockerfile answers how to build one image. Compose answers how to run several services together. In practice, a Compose service often references a Dockerfile for its image build."
+        ],
+        "visual": {
+          "type": "Comparison",
+          "title": "Build recipe vs runtime stack",
+          "nodes": ["Dockerfile", "Image", "Compose services"],
+          "description": "The Dockerfile produces a service image. Compose wires that image together with dependencies such as caches and databases."
+        }
+      },
+      {
+        "heading": "Good Compose habits",
+        "body": [
+          "Keep Compose files readable by naming services after their role, using named volumes for durable state, and putting environment-specific overrides in separate files or local env files.",
+          "Compose is excellent for development and demos. Production scheduling, autoscaling, cluster health, and cross-node networking are usually handled by orchestrators such as Kubernetes."
+        ],
+        "visual": {
+          "type": "Stack",
+          "title": "Local feedback loop",
+          "nodes": ["Code", "compose up", "App stack"],
+          "description": "Compose lowers the friction of running a realistic app stack on a single machine."
+        }
+      }
+    ],
+    "exampleIds": ["compose-web-redis"],
+    "keyPoints": [
+      "Compose files describe running services, not just image builds.",
+      "Service names become useful network names inside the Compose project.",
+      "Named volumes preserve service data between container replacements.",
+      "Compose is a local orchestration tool; Kubernetes targets cluster orchestration."
+    ],
+    "quizId": "quiz-compose-application-stacks",
+    "references": ["compose", "service-name", "depends-on", "named-volume"],
+    "sources": ["docker-compose", "docker-networking", "docker-volumes"],
+    "revisionSummary": "Compose lets you declare a local app stack. Use it to wire services, networks, ports, volumes, and environment values into one repeatable development command."
+  },
+  {
+    "id": "kubernetes-architecture-pods",
+    "title": "Kubernetes Architecture and Pods",
+    "monthId": "month-3",
+    "month": "Month 3",
+    "difficulty": "Intermediate",
+    "readingTime": "13 min",
+    "summary": "Move from single-machine containers to clusters, control loops, nodes, Pods, labels, and declarative objects.",
+    "objectives": [
+      "Explain Kubernetes desired state at a high level.",
+      "Describe the role of nodes, the control plane, and kubelet.",
+      "Understand why Pods are the smallest deployable units."
+    ],
+    "sections": [
+      {
+        "heading": "Desired state and control loops",
+        "body": [
+          "Kubernetes is built around declarative objects. You submit the desired state through the API server, and controllers work continuously to make actual cluster state match that desired state.",
+          "This model is different from manually starting containers. Instead of saying run this command once, you describe the outcome and let Kubernetes reconcile after failures, node changes, or updates."
+        ],
+        "visual": {
+          "type": "Control loop",
+          "title": "Declare and reconcile",
+          "nodes": ["Desired state", "Controller", "Actual state"],
+          "description": "Controllers observe actual state, compare it to desired state, and take action to reduce the gap."
+        }
+      },
+      {
+        "heading": "Pods are the scheduling unit",
+        "body": [
+          "A Pod wraps one or more containers that need to run together and share network and storage context. Containers in a Pod share an IP address and can communicate through localhost.",
+          "Most application Pods contain one primary container. Sidecars can add tightly coupled helpers, but independent services usually belong in separate Pods connected through Services."
+        ],
+        "visual": {
+          "type": "Pod map",
+          "title": "Shared context",
+          "nodes": ["Container", "Pod IP", "Volume"],
+          "description": "Containers in the same Pod share networking and can share mounted volumes."
+        }
+      }
+    ],
+    "exampleIds": ["pod-manifest"],
+    "keyPoints": [
+      "Kubernetes works through an API and control loops.",
+      "Nodes run Pods; the control plane coordinates desired state.",
+      "Pods are the smallest deployable Kubernetes compute object.",
+      "Labels connect objects such as Deployments, Pods, and Services."
+    ],
+    "quizId": "quiz-kubernetes-architecture-pods",
+    "references": ["cluster", "control-plane", "node", "pod", "label-selector"],
+    "sources": ["kubernetes-concepts", "kubernetes-pods"],
+    "revisionSummary": "Kubernetes is a desired-state system. You define objects, controllers reconcile them, and Pods become the schedulable wrapper around one or more containers."
+  },
+  {
+    "id": "deployments-and-rollouts",
+    "title": "Deployments and Rollouts",
+    "monthId": "month-3",
+    "month": "Month 3",
+    "difficulty": "Intermediate",
+    "readingTime": "12 min",
+    "summary": "Use Deployments to manage replicas, rolling updates, rollback history, selectors, and safe workload changes.",
+    "objectives": [
+      "Explain how a Deployment manages ReplicaSets and Pods.",
+      "Understand selectors, templates, and replicas.",
+      "Describe why rolling updates are safer than manual Pod replacement."
+    ],
+    "sections": [
+      {
+        "heading": "The Deployment contract",
+        "body": [
+          "A Deployment manages a set of Pods through ReplicaSets. Its spec includes a selector, a Pod template, and the desired number of replicas.",
+          "When you update the Pod template, the Deployment creates a new ReplicaSet and gradually shifts traffic-ready Pods toward the new version according to rollout settings."
+        ],
+        "visual": {
+          "type": "Controller chain",
+          "title": "Deployment to Pods",
+          "nodes": ["Deployment", "ReplicaSet", "Pods"],
+          "description": "The Deployment owns ReplicaSets, and ReplicaSets maintain the requested number of matching Pods."
+        }
+      },
+      {
+        "heading": "Safe changes",
+        "body": [
+          "Rollouts reduce blast radius by changing a few Pods at a time. Health checks and readiness state help decide when a new Pod can receive traffic.",
+          "A rollback is possible because Kubernetes tracks rollout history for Deployment changes. That history is useful only if each image version is identifiable and the Deployment template is kept declarative."
+        ],
+        "visual": {
+          "type": "Rollout",
+          "title": "Old to new version",
+          "nodes": ["v1 Pods", "Rolling update", "v2 Pods"],
+          "description": "The controller replaces old Pods with new Pods while trying to maintain availability."
+        }
+      }
+    ],
+    "exampleIds": ["deployment-rollout"],
+    "keyPoints": [
+      "Deployments are the normal way to run stateless application workloads.",
+      "Selectors must match the labels in the Pod template.",
+      "Changing the template starts a rollout.",
+      "Readiness probes help keep unready Pods out of Service traffic."
+    ],
+    "quizId": "quiz-deployments-and-rollouts",
+    "references": ["deployment", "replicaset", "rollout", "readiness-probe"],
+    "sources": ["kubernetes-deployments", "kubernetes-pods", "kubernetes-probes"],
+    "revisionSummary": "Deployments own ReplicaSets, ReplicaSets keep Pods at the requested count, and rollouts update the Pod template gradually so the app can stay available."
+  },
+  {
+    "id": "services-ingress-configuration",
+    "title": "Services, Ingress, and Configuration",
+    "monthId": "month-4",
+    "month": "Month 4",
+    "difficulty": "Advanced",
+    "readingTime": "14 min",
+    "summary": "Connect workloads through stable Services, HTTP ingress rules, ConfigMaps, Secrets, and environment-specific values.",
+    "objectives": [
+      "Explain why Services are needed when Pods are replaceable.",
+      "Compare Service and Ingress responsibilities.",
+      "Separate non-secret configuration from sensitive data."
+    ],
+    "sections": [
+      {
+        "heading": "Stable access for replaceable Pods",
+        "body": [
+          "Pods are intentionally replaceable and receive their own IP addresses. A Service gives clients a stable virtual endpoint and load-balances to matching ready Pods selected by labels.",
+          "This lets the Deployment replace Pods without forcing clients to chase changing Pod IPs. Service discovery becomes a platform responsibility instead of application code glue."
+        ],
+        "visual": {
+          "type": "Traffic flow",
+          "title": "Client to Pods",
+          "nodes": ["Client", "Service", "Ready Pods"],
+          "description": "The Service uses selectors to route traffic to the current set of healthy matching Pods."
+        }
+      },
+      {
+        "heading": "Configuration and edge routing",
+        "body": [
+          "ConfigMaps store non-confidential configuration, while Secrets are intended for sensitive data such as tokens and passwords. Secrets still need careful access control and, in many clusters, encryption at rest.",
+          "Ingress expresses HTTP routing rules such as hostnames and paths. An ingress controller implements those rules, often handling external load balancer integration and TLS termination."
+        ],
+        "visual": {
+          "type": "Boundary",
+          "title": "Runtime inputs",
+          "nodes": ["ConfigMap", "Deployment", "Secret"],
+          "description": "Runtime configuration can change independently from the application image."
+        }
+      }
+    ],
+    "exampleIds": ["service-ingress", "config-secret"],
+    "keyPoints": [
+      "Services provide stable access to changing Pod sets.",
+      "Ingress handles HTTP routing rules through an ingress controller.",
+      "ConfigMaps hold non-secret configuration.",
+      "Secrets reduce hard-coded sensitive data but still require least-privilege access and encryption planning."
+    ],
+    "quizId": "quiz-services-ingress-configuration",
+    "references": ["service", "ingress", "configmap", "secret"],
+    "sources": ["kubernetes-services", "kubernetes-ingress", "kubernetes-configmaps", "kubernetes-secrets"],
+    "revisionSummary": "Services decouple clients from changing Pods. Ingress routes HTTP traffic at the edge. ConfigMaps and Secrets keep runtime values outside images."
+  },
+  {
+    "id": "state-security-operations",
+    "title": "State, Security, and Operations",
+    "monthId": "month-4",
+    "month": "Month 4",
+    "difficulty": "Advanced",
+    "readingTime": "15 min",
+    "summary": "Round out the production model with volumes, probes, resource expectations, least privilege, and operational habits.",
+    "objectives": [
+      "Explain how Kubernetes volumes differ from container writable layers.",
+      "Use probes to signal startup, liveness, and readiness.",
+      "Identify security basics for images, secrets, and cluster access."
+    ],
+    "sections": [
+      {
+        "heading": "State and health",
+        "body": [
+          "Kubernetes volumes make storage available to containers in a Pod. For durable application data, teams usually combine PersistentVolumes, PersistentVolumeClaims, and storage classes supplied by the cluster environment.",
+          "Health checks make runtime intent explicit. Readiness tells Kubernetes whether a container should receive traffic. Liveness lets the kubelet restart a stuck container. Startup probes can protect slow-starting applications from premature liveness failures."
+        ],
+        "visual": {
+          "type": "Lifecycle",
+          "title": "Healthy workload",
+          "nodes": ["Startup", "Ready", "Live"],
+          "description": "Different probes answer different operational questions about a container lifecycle."
+        }
+      },
+      {
+        "heading": "Security habits",
+        "body": [
+          "Production container security starts before the cluster: use trusted base images, rebuild regularly, avoid secrets in images, and ship only runtime dependencies.",
+          "In the cluster, protect Secrets with least-privilege RBAC, consider encryption at rest, set resource requests and limits, and make operational runbooks part of the delivery process."
+        ],
+        "visual": {
+          "type": "Defense layers",
+          "title": "Build to runtime",
+          "nodes": ["Image hygiene", "RBAC", "Probes"],
+          "description": "Good operations combine clean artifacts, scoped access, and observable runtime behavior."
+        }
+      }
+    ],
+    "exampleIds": ["probes-resources"],
+    "keyPoints": [
+      "Durable Kubernetes state is normally requested through PersistentVolumeClaims.",
+      "Readiness and liveness probes answer different health questions.",
+      "Resource requests help the scheduler place Pods.",
+      "Secrets are sensitive objects and should be protected with least privilege and encryption planning."
+    ],
+    "quizId": "quiz-state-security-operations",
+    "references": ["persistent-volume", "liveness-probe", "resource-request", "rbac"],
+    "sources": ["kubernetes-volumes", "kubernetes-probes", "kubernetes-secrets", "kubernetes-concepts"],
+    "revisionSummary": "Production Kubernetes work is about controlled state, explicit health, clear resource expectations, trusted images, and strict access to sensitive objects."
+  }
+]

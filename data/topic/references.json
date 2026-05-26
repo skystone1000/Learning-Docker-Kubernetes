@@ -1,0 +1,332 @@
+[
+  {
+    "id": "container",
+    "term": "Container",
+    "category": "Docker concept",
+    "monthId": "month-1",
+    "definition": "A running process with an isolated runtime environment created from an image.",
+    "details": "Containers package application dependencies close to the process while sharing the host kernel.",
+    "tags": ["runtime", "isolation", "process"],
+    "sources": ["docker-containers"]
+  },
+  {
+    "id": "image",
+    "term": "Image",
+    "category": "Docker concept",
+    "monthId": "month-1",
+    "definition": "An immutable package used as the template for one or more containers.",
+    "details": "Images contain filesystem layers, metadata, and default runtime instructions.",
+    "tags": ["artifact", "layers", "registry"],
+    "sources": ["docker-images"]
+  },
+  {
+    "id": "registry",
+    "term": "Registry",
+    "category": "Distribution",
+    "monthId": "month-1",
+    "definition": "A service that stores and distributes container images.",
+    "details": "Registries let builders push images and runtime environments pull the same image artifact.",
+    "tags": ["push", "pull", "artifact"],
+    "sources": ["docker-images"]
+  },
+  {
+    "id": "port-publishing",
+    "term": "Port publishing",
+    "category": "Networking",
+    "monthId": "month-1",
+    "definition": "Mapping a port on the host to a port inside a container.",
+    "details": "Publishing is needed when clients outside the container network must connect to the containerized service.",
+    "tags": ["ports", "host", "container"],
+    "sources": ["docker-containers", "docker-networking"]
+  },
+  {
+    "id": "dockerfile",
+    "term": "Dockerfile",
+    "category": "Build",
+    "monthId": "month-1",
+    "definition": "A text file containing instructions that build a Docker image.",
+    "details": "Common instructions include FROM, WORKDIR, COPY, RUN, EXPOSE, ENTRYPOINT, and CMD.",
+    "tags": ["build", "image", "recipe"],
+    "sources": ["docker-dockerfile"]
+  },
+  {
+    "id": "image-layer",
+    "term": "Image layer",
+    "category": "Build",
+    "monthId": "month-1",
+    "definition": "A reusable filesystem change created during an image build.",
+    "details": "Layer reuse helps builds run faster when earlier instructions and their inputs have not changed.",
+    "tags": ["cache", "filesystem", "build"],
+    "sources": ["docker-images", "docker-dockerfile"]
+  },
+  {
+    "id": "tag",
+    "term": "Image tag",
+    "category": "Distribution",
+    "monthId": "month-1",
+    "definition": "A human-friendly label for an image reference.",
+    "details": "Tags are convenient but can be moved. Production systems often combine tags with immutable digests.",
+    "tags": ["registry", "version", "label"],
+    "sources": ["docker-images"]
+  },
+  {
+    "id": "digest",
+    "term": "Image digest",
+    "category": "Distribution",
+    "monthId": "month-1",
+    "definition": "A content-addressed identifier for exact image bytes.",
+    "details": "Digests are useful when you need stronger repeatability than a movable tag can provide.",
+    "tags": ["immutability", "artifact", "security"],
+    "sources": ["docker-images"]
+  },
+  {
+    "id": "docker-network",
+    "term": "Docker network",
+    "category": "Networking",
+    "monthId": "month-2",
+    "definition": "A connectivity boundary that lets containers communicate.",
+    "details": "User-defined bridge networks support name-based discovery between containers on the same network.",
+    "tags": ["network", "dns", "bridge"],
+    "sources": ["docker-networking"]
+  },
+  {
+    "id": "volume",
+    "term": "Docker volume",
+    "category": "Storage",
+    "monthId": "month-2",
+    "definition": "Docker-managed storage that can persist beyond a container lifecycle.",
+    "details": "Volumes are preferred for durable data that should not live only in the container writable layer.",
+    "tags": ["storage", "persistence", "data"],
+    "sources": ["docker-volumes"]
+  },
+  {
+    "id": "environment-variable",
+    "term": "Environment variable",
+    "category": "Configuration",
+    "monthId": "month-2",
+    "definition": "A runtime key-value value exposed to a process environment.",
+    "details": "Environment variables are useful for non-secret runtime configuration, but sensitive values need stronger handling.",
+    "tags": ["configuration", "runtime", "env"],
+    "sources": ["docker-containers", "kubernetes-configmaps", "kubernetes-secrets"]
+  },
+  {
+    "id": "health-check",
+    "term": "Health check",
+    "category": "Operations",
+    "monthId": "month-2",
+    "definition": "A runtime test that indicates whether a process is healthy.",
+    "details": "Docker and Kubernetes both support health-oriented behavior, but Kubernetes uses separate probe types for richer control.",
+    "tags": ["health", "runtime", "operations"],
+    "sources": ["kubernetes-probes"]
+  },
+  {
+    "id": "compose",
+    "term": "Docker Compose",
+    "category": "Local orchestration",
+    "monthId": "month-2",
+    "definition": "A declarative way to run multi-container applications from a Compose file.",
+    "details": "Compose defines services, networks, volumes, build settings, ports, and environment values for local stacks.",
+    "tags": ["compose", "services", "development"],
+    "sources": ["docker-compose"]
+  },
+  {
+    "id": "service-name",
+    "term": "Compose service name",
+    "category": "Networking",
+    "monthId": "month-2",
+    "definition": "The logical name of a Compose service that can be used for network discovery.",
+    "details": "A web service can connect to a cache service using the hostname cache inside the Compose network.",
+    "tags": ["compose", "dns", "network"],
+    "sources": ["docker-compose", "docker-networking"]
+  },
+  {
+    "id": "depends-on",
+    "term": "depends_on",
+    "category": "Compose",
+    "monthId": "month-2",
+    "definition": "A Compose relationship that expresses startup ordering between services.",
+    "details": "It does not replace application-level readiness handling; services should still tolerate dependencies becoming available later.",
+    "tags": ["compose", "dependency", "startup"],
+    "sources": ["docker-compose"]
+  },
+  {
+    "id": "named-volume",
+    "term": "Named volume",
+    "category": "Storage",
+    "monthId": "month-2",
+    "definition": "A volume with an explicit name managed by Docker or Compose.",
+    "details": "Named volumes make durable service data easier to identify, reuse, and clean up.",
+    "tags": ["compose", "storage", "persistence"],
+    "sources": ["docker-volumes", "docker-compose"]
+  },
+  {
+    "id": "cluster",
+    "term": "Kubernetes cluster",
+    "category": "Architecture",
+    "monthId": "month-3",
+    "definition": "A set of machines and control-plane components that run containerized workloads.",
+    "details": "Clusters expose the Kubernetes API and coordinate workload placement, networking, storage, and policy.",
+    "tags": ["kubernetes", "architecture", "nodes"],
+    "sources": ["kubernetes-concepts"]
+  },
+  {
+    "id": "control-plane",
+    "term": "Control plane",
+    "category": "Architecture",
+    "monthId": "month-3",
+    "definition": "Kubernetes components that expose the API and coordinate cluster desired state.",
+    "details": "The control plane stores state and runs controllers that reconcile actual cluster state.",
+    "tags": ["api", "controllers", "state"],
+    "sources": ["kubernetes-concepts"]
+  },
+  {
+    "id": "node",
+    "term": "Node",
+    "category": "Architecture",
+    "monthId": "month-3",
+    "definition": "A worker machine that can run Pods.",
+    "details": "Nodes run a container runtime and kubelet so they can receive Pod assignments and report status.",
+    "tags": ["worker", "kubelet", "pod"],
+    "sources": ["kubernetes-concepts"]
+  },
+  {
+    "id": "pod",
+    "term": "Pod",
+    "category": "Workload",
+    "monthId": "month-3",
+    "definition": "The smallest deployable unit Kubernetes creates and manages.",
+    "details": "A Pod wraps one or more containers that share network and storage context.",
+    "tags": ["workload", "container", "scheduling"],
+    "sources": ["kubernetes-pods"]
+  },
+  {
+    "id": "label-selector",
+    "term": "Label selector",
+    "category": "Object matching",
+    "monthId": "month-3",
+    "definition": "A query over object labels used to connect Kubernetes objects.",
+    "details": "Deployments, ReplicaSets, and Services commonly rely on selectors matching Pod labels.",
+    "tags": ["labels", "selectors", "matching"],
+    "sources": ["kubernetes-concepts", "kubernetes-services"]
+  },
+  {
+    "id": "deployment",
+    "term": "Deployment",
+    "category": "Workload",
+    "monthId": "month-3",
+    "definition": "A controller object for declarative updates to Pods and ReplicaSets.",
+    "details": "Deployments are the standard fit for stateless workloads that need replicas and controlled rollouts.",
+    "tags": ["rollout", "replicas", "controller"],
+    "sources": ["kubernetes-deployments"]
+  },
+  {
+    "id": "replicaset",
+    "term": "ReplicaSet",
+    "category": "Workload",
+    "monthId": "month-3",
+    "definition": "A controller that maintains a stable set of replica Pods.",
+    "details": "ReplicaSets are usually managed by Deployments rather than edited directly.",
+    "tags": ["replicas", "pods", "controller"],
+    "sources": ["kubernetes-deployments"]
+  },
+  {
+    "id": "rollout",
+    "term": "Rollout",
+    "category": "Delivery",
+    "monthId": "month-3",
+    "definition": "The process of applying a workload template change to running Pods.",
+    "details": "Deployment rollouts can gradually replace old Pods with new Pods and preserve history for rollback.",
+    "tags": ["deployment", "update", "rollback"],
+    "sources": ["kubernetes-deployments"]
+  },
+  {
+    "id": "readiness-probe",
+    "term": "Readiness probe",
+    "category": "Health",
+    "monthId": "month-3",
+    "definition": "A probe that indicates whether a container is ready to receive traffic.",
+    "details": "Readiness is especially important during startup and rolling updates.",
+    "tags": ["health", "traffic", "probe"],
+    "sources": ["kubernetes-probes"]
+  },
+  {
+    "id": "service",
+    "term": "Service",
+    "category": "Networking",
+    "monthId": "month-4",
+    "definition": "A stable Kubernetes network abstraction for reaching a set of Pods.",
+    "details": "Services route to matching Pods selected by labels, even as individual Pods are replaced.",
+    "tags": ["networking", "pods", "selector"],
+    "sources": ["kubernetes-services"]
+  },
+  {
+    "id": "ingress",
+    "term": "Ingress",
+    "category": "Networking",
+    "monthId": "month-4",
+    "definition": "An API object for HTTP and HTTPS routing to Services.",
+    "details": "Ingress rules are implemented by an ingress controller and commonly handle host and path routing.",
+    "tags": ["http", "routing", "edge"],
+    "sources": ["kubernetes-ingress"]
+  },
+  {
+    "id": "configmap",
+    "term": "ConfigMap",
+    "category": "Configuration",
+    "monthId": "month-4",
+    "definition": "A Kubernetes object for non-confidential configuration data.",
+    "details": "ConfigMaps can supply environment variables, command arguments, or mounted files.",
+    "tags": ["configuration", "environment", "files"],
+    "sources": ["kubernetes-configmaps"]
+  },
+  {
+    "id": "secret",
+    "term": "Secret",
+    "category": "Security",
+    "monthId": "month-4",
+    "definition": "A Kubernetes object intended for small amounts of sensitive data.",
+    "details": "Secrets reduce hard-coding sensitive values in application images, but still require access control and storage protection.",
+    "tags": ["security", "configuration", "sensitive"],
+    "sources": ["kubernetes-secrets"]
+  },
+  {
+    "id": "persistent-volume",
+    "term": "PersistentVolume",
+    "category": "Storage",
+    "monthId": "month-4",
+    "definition": "A cluster storage resource that can be bound to workload storage requests.",
+    "details": "Applications commonly request storage through PersistentVolumeClaims, with provisioning handled by the cluster environment.",
+    "tags": ["storage", "persistence", "state"],
+    "sources": ["kubernetes-volumes"]
+  },
+  {
+    "id": "liveness-probe",
+    "term": "Liveness probe",
+    "category": "Health",
+    "monthId": "month-4",
+    "definition": "A probe that indicates whether a container should be restarted.",
+    "details": "Liveness probes are useful for detecting stuck processes, but poor probe design can cause avoidable restarts.",
+    "tags": ["health", "restart", "probe"],
+    "sources": ["kubernetes-probes"]
+  },
+  {
+    "id": "resource-request",
+    "term": "Resource request",
+    "category": "Scheduling",
+    "monthId": "month-4",
+    "definition": "The amount of CPU or memory a container expects to need.",
+    "details": "Requests help the scheduler place Pods on nodes with enough available capacity.",
+    "tags": ["scheduler", "cpu", "memory"],
+    "sources": ["kubernetes-concepts"]
+  },
+  {
+    "id": "rbac",
+    "term": "RBAC",
+    "category": "Security",
+    "monthId": "month-4",
+    "definition": "Role-based access control for Kubernetes API permissions.",
+    "details": "RBAC is a key way to apply least privilege to users, service accounts, and controllers.",
+    "tags": ["security", "permissions", "least privilege"],
+    "sources": ["kubernetes-concepts", "kubernetes-secrets"]
+  }
+]

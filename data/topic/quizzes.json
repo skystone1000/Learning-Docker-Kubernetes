@@ -1,0 +1,386 @@
+[
+  {
+    "id": "quiz-container-foundations",
+    "lessonId": "container-foundations",
+    "title": "Container Foundations Check",
+    "module": "Month 1",
+    "description": "Check your image, container, and runtime basics.",
+    "sources": ["docker-containers", "docker-images"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "What is the best description of a container image?",
+        "choices": [
+          "A packaged template used to create containers.",
+          "A full virtual machine with a bundled guest kernel.",
+          "A running process that already has a PID.",
+          "A Docker network endpoint."
+        ],
+        "answer": 0,
+        "explanation": "An image is the packaged filesystem and metadata used to create one or more containers."
+      },
+      {
+        "type": "True/False",
+        "prompt": "A container is usually treated as disposable compute.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "Containers can be replaced. Durable state should live in volumes, databases, or external services."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What does port publishing do?",
+        "choices": [
+          "Maps a host port to a container port.",
+          "Stores image layers in a registry.",
+          "Copies source files into an image.",
+          "Encrypts traffic between containers."
+        ],
+        "answer": 0,
+        "explanation": "Port publishing exposes a container port through a port on the host."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Which command removes a stopped container named web-demo?",
+        "choices": ["docker rm web-demo", "docker image rm web-demo", "docker build web-demo", "docker network rm web-demo"],
+        "answer": 0,
+        "explanation": "docker rm removes containers. docker image rm removes images."
+      }
+    ]
+  },
+  {
+    "id": "quiz-images-and-dockerfiles",
+    "lessonId": "images-and-dockerfiles",
+    "title": "Images and Dockerfiles Check",
+    "module": "Month 1",
+    "description": "Test build recipes, layers, tags, and cache-friendly ordering.",
+    "sources": ["docker-images", "docker-dockerfile"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "Why copy package manifests before application source in many Dockerfiles?",
+        "choices": [
+          "To improve layer cache reuse for dependency installation.",
+          "To prevent the image from using a base image.",
+          "To make the container run as root.",
+          "To publish the application port automatically."
+        ],
+        "answer": 0,
+        "explanation": "Stable dependency files can be cached separately from frequently changing source files."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Which Dockerfile instruction usually defines the default process?",
+        "choices": ["CMD", "EXPOSE", "WORKDIR", "COPY"],
+        "answer": 0,
+        "explanation": "CMD provides the default command that runs when a container starts from the image."
+      },
+      {
+        "type": "True/False",
+        "prompt": "An image tag is always an immutable reference to exact image bytes.",
+        "choices": ["True", "False"],
+        "answer": 1,
+        "explanation": "Tags are labels and can be moved. Digests identify exact image content."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What is a strong reason to keep runtime images small?",
+        "choices": [
+          "They usually transfer faster and contain less unused software.",
+          "They make Kubernetes Services unnecessary.",
+          "They prevent every security issue automatically.",
+          "They remove the need for a Dockerfile."
+        ],
+        "answer": 0,
+        "explanation": "Smaller images are easier to move and audit, though they do not remove all security work."
+      }
+    ]
+  },
+  {
+    "id": "quiz-docker-runtime-primitives",
+    "lessonId": "docker-runtime-primitives",
+    "title": "Docker Runtime Check",
+    "module": "Month 2",
+    "description": "Review Docker networks, volumes, configuration, and runtime behavior.",
+    "sources": ["docker-networking", "docker-volumes"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "What is a named volume best suited for?",
+        "choices": [
+          "Persisting data outside a container writable layer.",
+          "Changing image tags in a registry.",
+          "Replacing a Docker network.",
+          "Defining a Kubernetes Deployment."
+        ],
+        "answer": 0,
+        "explanation": "Named volumes are Docker-managed storage that can survive container replacement."
+      },
+      {
+        "type": "True/False",
+        "prompt": "Containers on the same user-defined Docker network can use names for service discovery.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "User-defined Docker networks support name-based discovery between containers."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "When is port publishing normally required?",
+        "choices": [
+          "When a host or outside client needs to reach a container.",
+          "Whenever two containers share the same network.",
+          "Every time a volume is mounted.",
+          "Only when building an image."
+        ],
+        "answer": 0,
+        "explanation": "Containers on a shared Docker network can communicate internally; port publishing exposes a port outside that network."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Which value should not be baked into a reusable image?",
+        "choices": ["A production API token", "A working directory", "A non-secret package file", "A default exposed port"],
+        "answer": 0,
+        "explanation": "Secrets and environment-specific values should be provided at runtime through safer configuration paths."
+      }
+    ]
+  },
+  {
+    "id": "quiz-compose-application-stacks",
+    "lessonId": "compose-application-stacks",
+    "title": "Compose Stacks Check",
+    "module": "Month 2",
+    "description": "Test your understanding of Compose services and local app stacks.",
+    "sources": ["docker-compose"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "What does a Compose file primarily describe?",
+        "choices": [
+          "A set of services, networks, volumes, and runtime settings.",
+          "Only the low-level Linux namespaces for a container.",
+          "Only the instructions to build a single image.",
+          "A Kubernetes control plane."
+        ],
+        "answer": 0,
+        "explanation": "Compose describes how services in an application stack should run together."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "How does a Dockerfile differ from a Compose file?",
+        "choices": [
+          "A Dockerfile builds an image; Compose defines running services.",
+          "A Dockerfile creates a Kubernetes Service; Compose creates a Pod.",
+          "A Dockerfile stores volume data; Compose stores image layers.",
+          "They are exactly the same format."
+        ],
+        "answer": 0,
+        "explanation": "A Dockerfile is an image build recipe. Compose is a multi-service runtime declaration."
+      },
+      {
+        "type": "True/False",
+        "prompt": "Compose service names are useful as network names inside the Compose project.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "Services can reach each other by service name on the project network."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Which Compose feature keeps Redis data across container replacement?",
+        "choices": ["A named volume", "A port mapping only", "depends_on only", "A container name only"],
+        "answer": 0,
+        "explanation": "The named volume stores data outside the container writable layer."
+      }
+    ]
+  },
+  {
+    "id": "quiz-kubernetes-architecture-pods",
+    "lessonId": "kubernetes-architecture-pods",
+    "title": "Kubernetes Core Check",
+    "module": "Month 3",
+    "description": "Review clusters, desired state, control loops, and Pods.",
+    "sources": ["kubernetes-concepts", "kubernetes-pods"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "What is the smallest deployable compute object in Kubernetes?",
+        "choices": ["Pod", "Node", "Namespace", "Ingress"],
+        "answer": 0,
+        "explanation": "Kubernetes schedules Pods, which wrap one or more containers."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What do controllers do in the desired-state model?",
+        "choices": [
+          "Compare actual state to desired state and take corrective action.",
+          "Replace every Service with an Ingress.",
+          "Store image layers in Docker Hub.",
+          "Compile container images from source."
+        ],
+        "answer": 0,
+        "explanation": "Controllers reconcile actual cluster state toward the declared desired state."
+      },
+      {
+        "type": "True/False",
+        "prompt": "Containers in the same Pod share a network namespace and can communicate through localhost.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "Containers in a Pod share networking, including the Pod IP address and port space."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What connects a Service to the Pods it should target?",
+        "choices": ["Labels and selectors", "Docker image tags only", "The Pod name prefix", "The container command"],
+        "answer": 0,
+        "explanation": "Selectors match labels on Pods or Pod templates."
+      }
+    ]
+  },
+  {
+    "id": "quiz-deployments-and-rollouts",
+    "lessonId": "deployments-and-rollouts",
+    "title": "Deployments Check",
+    "module": "Month 3",
+    "description": "Test Deployments, ReplicaSets, selectors, and rollouts.",
+    "sources": ["kubernetes-deployments", "kubernetes-probes"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "What does a Deployment usually manage for stateless workloads?",
+        "choices": ["ReplicaSets and Pods", "Only ConfigMaps", "Only persistent disks", "Only ingress controllers"],
+        "answer": 0,
+        "explanation": "A Deployment manages ReplicaSets, and ReplicaSets maintain matching Pods."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What usually triggers a Deployment rollout?",
+        "choices": [
+          "Changing the Pod template.",
+          "Reading a log line.",
+          "Creating a local Docker volume.",
+          "Opening a browser tab."
+        ],
+        "answer": 0,
+        "explanation": "Updating the Pod template causes the Deployment to roll out a new ReplicaSet."
+      },
+      {
+        "type": "True/False",
+        "prompt": "A Deployment selector should match labels in its Pod template.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "The selector identifies which Pods belong to the Deployment."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Why are readiness probes important during rollouts?",
+        "choices": [
+          "They help keep unready Pods out of Service traffic.",
+          "They store Secrets in etcd.",
+          "They build image layers faster.",
+          "They delete Services after every update."
+        ],
+        "answer": 0,
+        "explanation": "Readiness signals whether a Pod is ready to receive traffic."
+      }
+    ]
+  },
+  {
+    "id": "quiz-services-ingress-configuration",
+    "lessonId": "services-ingress-configuration",
+    "title": "Services and Configuration Check",
+    "module": "Month 4",
+    "description": "Review Services, Ingress, ConfigMaps, and Secrets.",
+    "sources": ["kubernetes-services", "kubernetes-ingress", "kubernetes-configmaps", "kubernetes-secrets"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "Why does Kubernetes use Services?",
+        "choices": [
+          "To provide stable access to a changing set of Pods.",
+          "To build Docker images inside a Pod.",
+          "To replace all ConfigMaps.",
+          "To make every Pod use the host network."
+        ],
+        "answer": 0,
+        "explanation": "Services decouple clients from changing Pod IPs and route to matching ready Pods."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What does Ingress primarily express?",
+        "choices": [
+          "HTTP or HTTPS routing rules into cluster Services.",
+          "A container image build cache.",
+          "A persistent disk request.",
+          "A Dockerfile command."
+        ],
+        "answer": 0,
+        "explanation": "Ingress defines HTTP routing based on hosts and paths, implemented by an ingress controller."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Which object is intended for non-confidential configuration?",
+        "choices": ["ConfigMap", "Secret", "Deployment", "ReplicaSet"],
+        "answer": 0,
+        "explanation": "ConfigMaps hold non-secret configuration values."
+      },
+      {
+        "type": "True/False",
+        "prompt": "Kubernetes Secrets should still be protected with least-privilege access.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "Secrets are sensitive objects and need RBAC, encryption planning, and careful use."
+      }
+    ]
+  },
+  {
+    "id": "quiz-state-security-operations",
+    "lessonId": "state-security-operations",
+    "title": "Operations Check",
+    "module": "Month 4",
+    "description": "Check storage, probes, resource requests, and security habits.",
+    "sources": ["kubernetes-volumes", "kubernetes-probes", "kubernetes-secrets"],
+    "questions": [
+      {
+        "type": "Multiple choice",
+        "prompt": "What does a readiness probe indicate?",
+        "choices": [
+          "Whether a container should receive traffic.",
+          "Whether an image exists in Docker Hub.",
+          "Whether a Secret is encrypted by default.",
+          "Whether a Compose service has a volume."
+        ],
+        "answer": 0,
+        "explanation": "Readiness controls whether the Pod is considered ready for Service traffic."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "What is a resource request used for?",
+        "choices": [
+          "Helping the scheduler place Pods based on expected resource needs.",
+          "Creating an external hostname for a Service.",
+          "Changing a Docker image digest.",
+          "Encrypting container logs."
+        ],
+        "answer": 0,
+        "explanation": "Requests communicate expected CPU and memory needs to the scheduler."
+      },
+      {
+        "type": "True/False",
+        "prompt": "A liveness probe can allow Kubernetes to restart a stuck container.",
+        "choices": ["True", "False"],
+        "answer": 0,
+        "explanation": "Liveness failures tell kubelet to restart the container."
+      },
+      {
+        "type": "Multiple choice",
+        "prompt": "Which is a good Secret handling habit?",
+        "choices": [
+          "Use least-privilege RBAC and consider encryption at rest.",
+          "Put production secrets directly in Dockerfiles.",
+          "Print every secret at application startup.",
+          "Give every user cluster-admin for convenience."
+        ],
+        "answer": 0,
+        "explanation": "Sensitive data needs restricted access and storage protection."
+      }
+    ]
+  }
+]

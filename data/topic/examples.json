@@ -1,0 +1,74 @@
+[
+  {
+    "id": "run-nginx",
+    "title": "Run a web server container",
+    "tool": "Docker CLI",
+    "description": "Start a disposable Nginx container, publish its port, inspect it, then remove it.",
+    "code": "docker run --name web-demo -d -p 8080:80 nginx:alpine\n\ndocker ps\ncurl http://localhost:8080\n\ndocker stop web-demo\ndocker rm web-demo",
+    "explanation": "The image supplies the filesystem and default command. The container is the running process. Port publishing maps host port 8080 to container port 80."
+  },
+  {
+    "id": "dockerfile-node",
+    "title": "Small Node.js Dockerfile",
+    "tool": "Dockerfile",
+    "description": "Build a repeatable app image from a package manifest and source files.",
+    "code": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
+    "explanation": "Copy dependency files before the rest of the app so dependency installation can be cached while source files change."
+  },
+  {
+    "id": "volume-network",
+    "title": "Attach storage and a private network",
+    "tool": "Docker CLI",
+    "description": "Create a network and a named volume for a database container.",
+    "code": "docker network create app-net\ndocker volume create pgdata\n\ndocker run -d --name db \\\n  --network app-net \\\n  -v pgdata:/var/lib/postgresql/data \\\n  -e POSTGRES_PASSWORD=example \\\n  postgres:16-alpine",
+    "explanation": "The network gives containers a shared communication space. The named volume keeps database files outside the container writable layer."
+  },
+  {
+    "id": "compose-web-redis",
+    "title": "Compose a two-service stack",
+    "tool": "compose.yaml",
+    "description": "Define a web service and Redis dependency as declarative infrastructure for local development.",
+    "code": "services:\n  web:\n    build: .\n    ports:\n      - \"8080:3000\"\n    environment:\n      REDIS_URL: redis://cache:6379\n    depends_on:\n      - cache\n  cache:\n    image: redis:7-alpine\n    volumes:\n      - redis-data:/data\nvolumes:\n  redis-data:",
+    "explanation": "Compose creates the network, service names, and volume automatically. The web container reaches Redis using the service name cache."
+  },
+  {
+    "id": "pod-manifest",
+    "title": "A basic Pod manifest",
+    "tool": "Kubernetes YAML",
+    "description": "Declare one Pod with labels, a container image, and an exposed container port.",
+    "code": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web-pod\n  labels:\n    app: web\nspec:\n  containers:\n    - name: web\n      image: nginx:1.27-alpine\n      ports:\n        - containerPort: 80",
+    "explanation": "Pods are usually created by higher-level controllers, but this small manifest makes the Pod shape easy to see."
+  },
+  {
+    "id": "deployment-rollout",
+    "title": "Deploy and roll out an app",
+    "tool": "Kubernetes YAML",
+    "description": "Let a Deployment maintain three matching Pods and perform controlled updates.",
+    "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27-alpine\n          ports:\n            - containerPort: 80",
+    "explanation": "The Deployment controller continuously compares desired replicas with actual Pods and creates or replaces Pods as needed."
+  },
+  {
+    "id": "service-ingress",
+    "title": "Expose Pods through a Service and Ingress",
+    "tool": "Kubernetes YAML",
+    "description": "Give Pods stable internal access, then route HTTP traffic by hostname.",
+    "code": "apiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n    - port: 80\n      targetPort: 80\n---\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web\nspec:\n  rules:\n    - host: web.local\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: web\n                port:\n                  number: 80",
+    "explanation": "The Service tracks matching Pods. The Ingress expresses HTTP routing rules for an ingress controller to implement."
+  },
+  {
+    "id": "config-secret",
+    "title": "Separate configuration from images",
+    "tool": "Kubernetes YAML",
+    "description": "Mount non-secret settings from a ConfigMap and sensitive values from a Secret.",
+    "code": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: web-config\ndata:\n  LOG_LEVEL: info\n---\napiVersion: v1\nkind: Secret\nmetadata:\n  name: web-secret\ntype: Opaque\nstringData:\n  API_TOKEN: change-me\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: example/web:1.0\n          envFrom:\n            - configMapRef:\n                name: web-config\n            - secretRef:\n                name: web-secret",
+    "explanation": "The image remains reusable across environments. Runtime values are supplied by cluster objects."
+  },
+  {
+    "id": "probes-resources",
+    "title": "Add probes and resource requests",
+    "tool": "Kubernetes YAML",
+    "description": "Make workload health and capacity expectations visible to the scheduler and kubelet.",
+    "code": "containers:\n  - name: api\n    image: example/api:1.2.0\n    ports:\n      - containerPort: 8080\n    resources:\n      requests:\n        cpu: 100m\n        memory: 128Mi\n      limits:\n        memory: 256Mi\n    readinessProbe:\n      httpGet:\n        path: /ready\n        port: 8080\n    livenessProbe:\n      httpGet:\n        path: /healthz\n        port: 8080",
+    "explanation": "Readiness controls traffic eligibility. Liveness lets Kubernetes restart a stuck container. Requests help placement decisions."
+  }
+]

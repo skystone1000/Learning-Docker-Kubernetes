@@ -1,0 +1,22 @@
+[
+  {
+    "id": "month-1",
+    "title": "Month 1: Container Foundations",
+    "description": "Build a mental model for containers, images, registries, Dockerfiles, and the local container workflow."
+  },
+  {
+    "id": "month-2",
+    "title": "Month 2: Docker Practice",
+    "description": "Operate containers as small systems with networking, persistent storage, Compose files, and repeatable app stacks."
+  },
+  {
+    "id": "month-3",
+    "title": "Month 3: Kubernetes Core",
+    "description": "Learn clusters, Pods, Deployments, ReplicaSets, Services, and the desired-state control loop."
+  },
+  {
+    "id": "month-4",
+    "title": "Month 4: Production Patterns",
+    "description": "Connect configuration, ingress, storage, secrets, health checks, and operational safety into a production-ready picture."
+  }
+]

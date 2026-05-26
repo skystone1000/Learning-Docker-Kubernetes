@@ -1,0 +1,130 @@
+[
+  {
+    "id": "docker-get-started",
+    "title": "Docker Docs: Get started",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/get-started/",
+    "description": "Official Docker introduction and learning path for container basics."
+  },
+  {
+    "id": "docker-containers",
+    "title": "Docker Docs: What is a container?",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+    "description": "Explains containers as isolated processes with packaged dependencies."
+  },
+  {
+    "id": "docker-images",
+    "title": "Docker Docs: What is an image?",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/",
+    "description": "Defines container images, layers, registries, and image pull behavior."
+  },
+  {
+    "id": "docker-dockerfile",
+    "title": "Docker Docs: Dockerfile overview",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/build/concepts/dockerfile/",
+    "description": "Official overview of Dockerfile instructions and image build concepts."
+  },
+  {
+    "id": "docker-compose",
+    "title": "Docker Docs: What is Docker Compose?",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-docker-compose/",
+    "description": "Explains Compose as a declarative way to run multi-container applications."
+  },
+  {
+    "id": "docker-networking",
+    "title": "Docker Docs: Networking overview",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/engine/network/",
+    "description": "Covers Docker networking drivers, container connectivity, and service communication."
+  },
+  {
+    "id": "docker-volumes",
+    "title": "Docker Docs: Volumes",
+    "publisher": "Docker",
+    "type": "official documentation",
+    "url": "https://docs.docker.com/engine/storage/volumes/",
+    "description": "Explains persistent Docker volumes and when to use them."
+  },
+  {
+    "id": "kubernetes-concepts",
+    "title": "Kubernetes Docs: Concepts",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/",
+    "description": "Official overview of Kubernetes architecture, objects, workloads, networking, storage, and security."
+  },
+  {
+    "id": "kubernetes-pods",
+    "title": "Kubernetes Docs: Pods",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+    "description": "Defines Pods as the smallest deployable units in Kubernetes."
+  },
+  {
+    "id": "kubernetes-deployments",
+    "title": "Kubernetes Docs: Deployments",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "description": "Explains declarative updates for Pods and ReplicaSets."
+  },
+  {
+    "id": "kubernetes-services",
+    "title": "Kubernetes Docs: Services",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "description": "Defines Services for stable access to a changing set of Pods."
+  },
+  {
+    "id": "kubernetes-ingress",
+    "title": "Kubernetes Docs: Ingress",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "description": "Explains HTTP routing into a cluster and notes the Gateway API direction for newer features."
+  },
+  {
+    "id": "kubernetes-configmaps",
+    "title": "Kubernetes Docs: ConfigMaps",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+    "description": "Covers non-confidential configuration data for Pods."
+  },
+  {
+    "id": "kubernetes-secrets",
+    "title": "Kubernetes Docs: Secrets",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+    "description": "Explains sensitive data objects and safety considerations."
+  },
+  {
+    "id": "kubernetes-volumes",
+    "title": "Kubernetes Docs: Volumes",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/storage/volumes/",
+    "description": "Describes storage available to containers in a Pod."
+  },
+  {
+    "id": "kubernetes-probes",
+    "title": "Kubernetes Docs: Liveness, readiness, and startup probes",
+    "publisher": "Kubernetes",
+    "type": "official documentation",
+    "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    "description": "Explains health checks used by kubelet to manage container lifecycle."
+  }
+]
